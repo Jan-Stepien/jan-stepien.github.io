@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>G.O.A.T Run</title>
-<style>body{font:18px -apple-system,system-ui,sans-serif;background:#78c8ff;color:#1f2a5c;text-align:center;padding:60px 20px}a{color:#1f2a5c;font-weight:700}</style>
+<style>body{font:18px -apple-system,system-ui,sans-serif;background:#78c8ff;color:#1f2a5c;text-align:center;padding:60px 20px}a{color:#1f2a5c;font-weight:700}#challenge{display:none}#challenge .n{font-size:64px;font-weight:800;margin:8px 0}
+#play{display:inline-block;background:#ff8a1f;color:#fff;padding:16px 36px;border-radius:40px;font-size:22px;text-decoration:none;margin-top:20px}
+</style>
 </head>
 <body>
+<div id="plain">
 <p>Taking you to G.O.A.T Run&hellip;</p>
 <p><a id="manual" href="index.html">Tap here if nothing happens</a></p>
+</div>
+<div id="challenge">
+<p>&#x1F410; A friend ran as a goat and scored</p>
+<div class="n" id="score"></div>
+<p>Can you beat it? It is free.</p>
+<a id="play" href="index.html">Take the challenge</a>
+</div>
 <script>
 // A smart link for campaigns:  go.html?c=youtube   (c = which channel sent the visitor)
 // Android goes to Google Play (with the channel as the install referrer, so Play Console
@@ -28,7 +38,16 @@ if (/android/i.test(ua) || params.get('to') === 'android') {
   target = 'https://apps.apple.com/app/id' + IOS_ID + '?ct=' + channel + '&pt=125586457&mt=8';
 }
 document.getElementById('manual').href = target;
-location.replace(target);
+// A shared score (s=) is a challenge: show it with one big button instead of redirecting at once.
+var score = parseInt(params.get('s'), 10);
+if (score > 0 && score < 100000000) {
+  document.getElementById('plain').style.display = 'none';
+  document.getElementById('score').textContent = score.toLocaleString('en');
+  document.getElementById('play').href = target;
+  document.getElementById('challenge').style.display = 'block';
+} else {
+  location.replace(target);
+}
 </script>
 </body>
 </html>
