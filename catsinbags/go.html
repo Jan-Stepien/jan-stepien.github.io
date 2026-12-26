@@ -16,7 +16,7 @@
 // A smart link for campaigns:  go.html?c=youtube   (c = which channel sent the visitor)
 // Android goes to Google Play (with the channel as the install referrer, so Play Console
 // shows installs per channel), iPhone to the App Store once it is live, anyone else to the page.
-var ANDROID = '';          // set to 'com.snoutgames.cats_in_bags' when the Google Play version is live
+var ANDROID = 'com.snoutgames.cats_in_bags';
 var IOS_ID = '';           // set to '6852348753' when the App Store version is live
 var params = new URLSearchParams(location.search);
 var channel = (params.get('c') || 'direct').replace(/[^a-z0-9_-]/gi, '');
