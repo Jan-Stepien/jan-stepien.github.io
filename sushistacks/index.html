@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushi Stacks: Belt Sort, a free and calm sorting puzzle</title>
+<meta name="description" content="Tap a stack, serve the guests, keep a spot free. A calm sushi puzzle with a chef who never stops chopping. 500 levels, no timer. Coming soon to iPhone and Android.">
+<link rel="canonical" href="https://snoutgames.com/sushistacks/">
+<meta property="og:title" content="Sushi Stacks: Belt Sort, a free and calm sorting puzzle">
+<meta property="og:description" content="Tap a stack, serve the guests, keep a spot free. A calm sushi puzzle with a chef who never stops chopping.">
+<meta property="og:url" content="https://snoutgames.com/sushistacks/">
+<meta property="og:image" content="https://snoutgames.com/sushistacks/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b63334">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--bg:#b63334;--on:#fff;--dark:#7d1c22;--pale:#fff6ec;--ink:#231d1b}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.55 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--pale)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hero{background:var(--bg);color:var(--on)}
+.top{padding:18px 0;font-weight:800;font-size:16px}
+.top a{text-decoration:none}
+.hero .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding-bottom:44px}
+.hero h1{font-size:clamp(52px,9vw,104px);font-weight:900}
+.hero .tag{font-size:clamp(21px,2.6vw,28px);font-weight:800;margin:16px 0 8px;line-height:1.25}
+.hero .lead{margin:0 0 26px;max-width:38ch}
+.art{width:100%;max-width:520px;height:auto;margin-left:auto}
+.stores{display:flex;gap:12px;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:12px;padding:11px 22px 11px 16px;border-radius:16px;background:#141414;color:#fff;text-decoration:none;font-weight:800;line-height:1.1;font-size:20px;min-width:196px}
+.store svg{width:30px;height:30px;flex:none}
+.store small{display:block;font-weight:600;font-size:12px;margin-bottom:2px}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:44px 22px 30px;scroll-snap-type:x proximity;max-width:1240px;margin:0 auto}
+.shots img{width:min(62vw,270px);height:auto;flex:none;border-radius:26px;border:5px solid var(--dark);scroll-snap-align:center;margin:auto}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;list-style:none;counter-reset:n;padding:0;margin:26px 0 0}
+.how li{counter-increment:n;border-top:5px solid var(--bg);padding-top:16px}
+.how h3{font-size:23px;margin-bottom:8px}
+.how h3::before{content:counter(n) ". "}
+.how p{margin:0}
+h2{font-size:clamp(32px,4.6vw,48px);font-weight:900}
+.calm{background:var(--dark);color:#fff;margin-top:60px;padding:56px 0}
+.calm .cols{display:grid;grid-template-columns:1fr 1.1fr;gap:36px}
+.calm ul{margin:0;padding:0;list-style:none;font-weight:700}
+.calm li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.calm li:last-child{border:0}
+.calm p{max-width:42ch;margin:14px 0 0}
+footer.wrap{padding:34px 22px 54px;font-size:16px;text-align:center;line-height:2.1}
+@media(max-width:760px){.hero .cols,.how,.calm .cols{grid-template-columns:1fr}.art{order:-1;margin:0 auto;max-width:330px}.hero .cols{padding-bottom:34px;gap:6px}.store{flex:1}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="top"><a href="/">Snout Games</a></div>
+  <div class="cols">
+    <div>
+      <h1>Sushi Stacks</h1>
+      <p class="tag">The belt is turning. The line is hungry.</p>
+      <p class="lead">Tap a stack, serve the guests, keep a spot free. A calm sushi puzzle with a chef who never stops chopping.</p>
+      <div class="stores">
+      <span class="store soon"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon to the</small>App Store</span></span>
+      <span class="store soon"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="#00d7fe" points="4,2.5 4,21.5 12.5,12"/><polygon fill="#00f076" points="4,2.5 12.5,12 17.5,10.04"/><polygon fill="#ff3a44" points="4,21.5 12.5,12 17.5,13.96"/><polygon fill="#ffd500" points="12.5,12 17.5,10.04 21,12 17.5,13.96"/></svg><span><small>Coming soon to</small>Google Play</span></span>
+    </div>
+    </div>
+    <img class="art" src="img/art.jpg" alt="Sushi Stacks artwork" width="1024" height="1000">
+  </div>
+</div></div>
+
+<div class="shots">
+  <img src="img/s4.jpg" alt="An earlier level with a shorter line" loading="lazy" width="540" height="1173">
+  <img src="img/s1.jpg" alt="A round belt of sushi stacks with a chef in the middle" loading="lazy" width="540" height="1173">
+  <img src="img/s2.jpg" alt="Guests being served rolls, octopus and eel" loading="lazy" width="540" height="1173">
+  <img src="img/s3.jpg" alt="Plates flying to four guests at the counter" loading="lazy" width="540" height="1173">
+</div>
+
+<div class="wrap">
+  <h2>How it plays</h2>
+  <ol class="how">
+    <li><h3>Pick a stack</h3><p>Tap any stack on the belt and it slides to a waiting spot.</p></li>
+    <li><h3>Serve from the top</h3><p>Plates go to every guest who wants them, starting with the top one.</p></li>
+    <li><h3>Keep a spot free</h3><p>What nobody wants yet stays on its spot. Fill them all and the round is over.</p></li>
+  </ol>
+</div>
+
+<div class="calm"><div class="wrap cols">
+  <div>
+    <h2>Take your time</h2>
+    <p>There is no timer. The 500 levels start gentle and get harder slowly, and the toughest ones come last.</p>
+    <p>Free to play, with no ads on your first day. After that, a full-screen ad shows after a level or a restart, and you can choose to watch a video to open an extra spot.</p>
+  </div>
+  <ul>
+    <li>Ten kinds of sushi, with a different mix in every level</li>
+    <li>Four guests at the counter and a real line behind them</li>
+    <li>A chef who turns to every fresh stack</li>
+    <li>Touch the screen to run everything at double speed</li>
+    <li>No account, no menus, just the next level</li>
+  </ul>
+</div></div>
+
+<footer class="wrap">
+  <a href="../support_sushistacks.html">Support</a> &middot; <a href="../privacy_policy_sushistacks.html">Privacy policy</a> &middot; <a href="../terms_of_use.html">Terms of use</a><br>
+  More from us: <a href="../bagdrop/">Bag Drop</a> &middot; <a href="../catsinbags/">Cats in Bags</a><br>
+  Legit software solutions
+</footer>
+</body>
+</html>
