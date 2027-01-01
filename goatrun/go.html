@@ -20,6 +20,7 @@
 <p>Can you beat it? It is free.</p>
 <a id="play" href="index.html">Take the challenge</a>
 </div>
+<script src="/stats.js"></script>
 <script>
 // A smart link for campaigns:  go.html?c=youtube   (c = which channel sent the visitor)
 // Android goes to Google Play (with the channel as the install referrer, so Play Console
@@ -46,6 +47,7 @@ if (score > 0 && score < 100000000) {
   document.getElementById('play').href = target;
   document.getElementById('challenge').style.display = 'block';
 } else {
+  if (window.snoutStore) snoutStore(target);
   location.replace(target);
 }
 </script>

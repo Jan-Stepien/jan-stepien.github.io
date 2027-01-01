@@ -10,6 +10,7 @@
 <body>
 <p>Taking you to Sorted Sounds&hellip;</p>
 <p><a id="manual" href="index.html">Tap here if nothing happens</a></p>
+<script src="/stats.js"></script>
 <script>
 // A smart link for campaigns:  go.html?c=youtube   (c = which channel sent the visitor)
 // Android goes to Google Play (the channel travels as the install referrer), iPhone to the App Store,
@@ -29,6 +30,7 @@ if ((/android/i.test(ua) || params.get('to') === 'android') && ANDROID_LIVE) {
   target = 'https://apps.apple.com/app/id' + IOS_ID + '?ct=' + channel + '&mt=8';
 }
 document.getElementById('manual').href = target;
+if (window.snoutStore) snoutStore(target);
 location.replace(target);
 </script>
 </body>

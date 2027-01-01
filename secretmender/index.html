@@ -220,7 +220,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-betwee
     <p class="small">Secret Mender will be free to play, and the whole story can be played without paying. Tapping for new items uses energy, which refills with time. Gems and a subscription that opens new episodes a week early are optional.</p></div>
   <div class="group" aria-hidden="true"><img src="img/f_nora.webp" alt="" loading="lazy"><img src="img/f_eli.webp" alt="" loading="lazy"><img src="img/cat.webp" alt="" loading="lazy"></div>
 </div></section>
-<footer><div class="in"><div><a href="../support_secretmender.html">Support</a><a href="../privacy_policy_secretmender.html">Privacy policy</a><a href="../terms_secretmender.html">Terms of use</a></div><div><a href="/">More games from Snout Games</a></div></div></footer>
+<footer><div class="in"><div><a href="../support_secretmender.html">Support</a><a href="../privacy_policy_secretmender.html">Privacy policy</a><a href="../terms_secretmender.html">Terms of use</a><a href="/privacy_website.html">Website privacy</a></div><div><a href="/">More games from Snout Games</a></div></div></footer>
 
 <script>
 {
@@ -235,6 +235,9 @@ $$('[data-soon]').forEach(u=>u.innerHTML=
 const wave=y=>'M0 '+y+' q50 -12 100 0'+' t100 0'.repeat(15);
 $$('.felt').forEach(f=>f.innerHTML='<svg viewBox="0 0 1600 74" preserveAspectRatio="none" aria-hidden="true"><path fill="'+f.dataset.felt+'" d="'+wave(16)+' V58 q-50 12 -100 0'+' t-100 0'.repeat(15)+'z"/><path d="'+wave(28)+'" fill="none" stroke="#fff3dc" stroke-width="4" stroke-dasharray="17 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><img src="img/button.svg" alt=""><img src="img/button2.svg" alt="">');
 
+// what visitors try, for the statistics in /stats.js
+const tell=n=>window.snoutCount&&snoutCount('secretmender/'+n);
+
 // broken things
 const things=[['One-eyed teddy bear','The Bear in the Window'],['Wobbly nursing chair','Dean’s Offer'],['Broken wedding teapot','Something Blue'],['Child’s red coat','The Unclaimed Shelf'],['Silent mantel clock','Tomas Winds the Clock'],['Slashed portrait','Estate Sale'],['Mill worker’s lamp','Ruth Goes Walking'],['Mill families’ quilt','The Quilt']];
 const box=$('.items'),count=$('.count');let done=0;
@@ -246,15 +249,15 @@ things.forEach(([n,e],i)=>{
  b.addEventListener('click',()=>{if(busy)return;busy=1;let s=0;
   const go=()=>{im.src=src(++s);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
    if(s<4){setTimeout(go,calm?0:300);return}
-   b.classList.add('ok');$('span',b).textContent='Episode '+(i+1)+': '+e;done++;
+   b.classList.add('ok');$('span',b).textContent='Episode '+(i+1)+': '+e;done++;if(done===1)tell('mended-one');if(done===8)tell('mended-all');
    count.textContent=done<8?done+' of 8 mended':'All eight mended. You’re hired.';
    if(!calm)for(let k=0;k<14;k++){const p=document.createElement('i'),a=k/14*6.283,r=90+k%3*35;p.style.cssText='--c:'+['#ffb52e','#e8503a','#14827f','#ff8fb0'][k%4]+';--a:'+Math.cos(a)*r+'px;--b:'+Math.sin(a)*r+'px';b.append(p);setTimeout(()=>p.remove(),850)}};
   go()})});
 
 // trailer
 const v=$('.phone video'),pb=$('.phone button');
-pb.addEventListener('click',()=>{pb.style.display='none';v.controls=true;v.play()});
-v.addEventListener('ended',()=>{v.controls=false;v.load();pb.style.display=''});
+pb.addEventListener('click',()=>{pb.style.display='none';v.controls=true;v.play();tell('trailer')});
+v.addEventListener('ended',()=>{tell('trailer-finished');v.controls=false;v.load();pb.style.display=''});
 
 // looks for the shop: it does itself up once when it comes into view
 const looks=$$('.looks button'),rooms=$$('.room img');let now=0,auto=!calm;
@@ -282,5 +285,6 @@ if(!calm){const ppl=$$('.cast>span'),bg=$('.bg'),pics=$$('.three img');let mx=0,
   requestAnimationFrame(tick)};tick()}
 }
 </script>
+<script src="/stats.js"></script>
 </body>
 </html>

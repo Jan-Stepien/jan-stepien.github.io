@@ -25,7 +25,11 @@
   <url><loc>https://snoutgames.com/support_potionstacks.html</loc></url>
   <url><loc>https://snoutgames.com/privacy_policy_potionstacks.html</loc></url>
   <url><loc>https://snoutgames.com/terms_of_use.html</loc></url>
+<<<<<<< HEAD
   <url><loc>https://snoutgames.com/chemle/</loc></url>
   <url><loc>https://snoutgames.com/support_chemle.html</loc></url>
   <url><loc>https://snoutgames.com/privacy_policy_chemle.html</loc></url>
+=======
+  <url><loc>https://snoutgames.com/privacy_website.html</loc></url>
+>>>>>>> ca1ff03 (Count visits and store taps without cookies, with a website privacy page)
 </urlset>
