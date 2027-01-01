@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snout Games: small studio, big fun</title>
-<meta name="description" content="Snout Games makes playful, polished mobile games. Home of G.O.A.T Run, a free 3D endless runner with a very fast goat, and Sorted Sounds, a cozy record-store sorting game. Also Sushi Stacks, Bag Drop, Cats in Bags and Potion Stacks, four calm sorting puzzles.">
+<meta name="description" content="Snout Games makes playful, polished mobile games. Home of Secret Mender, a merge mystery about a family repair shop (coming soon), G.O.A.T Run, a free 3D endless runner with a very fast goat, and Sorted Sounds, a cozy record-store sorting game. Also Sushi Stacks, Bag Drop, Cats in Bags and Potion Stacks, four calm sorting puzzles.">
 <link rel="canonical" href="https://snoutgames.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Snout Games">
 <meta property="og:title" content="Snout Games: small studio, big fun">
-<meta property="og:description" content="Playful, polished mobile games. Home of G.O.A.T Run and Sorted Sounds.">
+<meta property="og:description" content="Playful, polished mobile games. Home of Secret Mender, G.O.A.T Run and Sorted Sounds.">
 <meta property="og:url" content="https://snoutgames.com/">
 <meta property="og:image" content="https://snoutgames.com/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -60,6 +60,18 @@ p{margin:0}a{color:inherit}img,svg,video{display:block}
 .more{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;padding:12px 4px}
 .phone{position:absolute;z-index:10;width:var(--ph);aspect-ratio:360/778;right:calc(var(--gut) + 7vw);top:50%;margin-top:calc(var(--ph)*-1.04);border:max(6px,calc(var(--ph)*.028)) solid var(--ink);border-radius:calc(var(--ph)*.15);background:var(--ink);overflow:hidden;will-change:transform}
 .phone>*{width:100%;height:100%;object-fit:cover}
+
+.mender .stage{background:#3B3570}.mender h2 img{width:min(40vw,62svh,560px);height:auto;filter:drop-shadow(0 10px 20px #1a103866)}.mender .copy{text-shadow:0 1px 12px #1d1438}
+.mender h2{margin-bottom:.12em}.mender .btn{background:#fff;color:var(--ink);text-shadow:none}.mender .more{text-shadow:none}
+.mstreet{position:absolute;inset:-2%;background:linear-gradient(90deg,#2b1f4dee,#2b1f4db3 38%,#2b1f4d00 66%),url(secretmender/img/street_wide.webp) 50% 30%/cover}
+.mwet{position:absolute;inset:0;z-index:3;pointer-events:none;background:#0c1a48b8}
+.mrain{position:absolute;inset:-20% 0;z-index:16;pointer-events:none;background:repeating-linear-gradient(101deg,#0000 0 46px,#cfe2ff42 46px 48px,#0000 48px 83px,#cfe2ff26 83px 84px);-webkit-mask:repeating-linear-gradient(#000 0 70px,#0000 110px 190px);mask:repeating-linear-gradient(#000 0 70px,#0000 110px 190px);animation:rain .5s linear infinite}
+@keyframes rain{from{transform:translateY(-190px)}to{transform:none}}
+.folk{position:absolute;right:calc(var(--gut) + 7vw);bottom:0;width:var(--ph);height:0;z-index:var(--z)}
+.folk img{position:absolute;max-width:none;height:auto;width:calc(var(--ph)*var(--w));left:calc(var(--ph)*(.5 + var(--x) - var(--w)/2));bottom:calc(var(--ph)*var(--y));will-change:transform}
+.bear{position:absolute;z-index:17;left:calc(var(--gut) + 1vw);bottom:3svh;width:min(25svh,21vw);aspect-ratio:1;will-change:transform}.bear img{position:absolute;inset:0;width:100%;opacity:0}
+.bit{position:absolute;z-index:18;left:0;top:0;width:min(9svh,8vw);will-change:transform}.bit img{width:100%}
+.new{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:9px 24px 9px 10px;min-height:68px;border-radius:20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;line-height:1.25;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}.new:hover{transform:translateY(-3px) rotate(-1.2deg)}.new img{width:50px;height:50px;border-radius:12px}.new small{display:block;font-size:.82em;font-weight:400}
 
 .table{position:absolute;right:calc(var(--gut) + 7vw);top:50%;width:var(--ph);height:0;perspective:none}
 .table .phone{right:0;top:0}
@@ -130,7 +142,9 @@ footer small{display:block;opacity:.72;line-height:1.5}
 .dog{width:min(104vw,66svh);right:-8vw;top:auto;bottom:4svh;translate:none}
 .toy.wide{display:none}.toy{width:calc(var(--s)*1.35vmin);margin:calc(var(--s)*-.675vmin)}
 .world .copy{top:76px;width:auto;right:var(--gut)}.world h2{font-size:clamp(32px,10.1vw,96px)}.stores{margin-top:14px;gap:8px 12px}.store{min-height:48px;padding:0 16px 0 13px}.more{padding:10px 4px}.world p{line-height:1.42}
-.goat,.sounds{--ph:min(21svh,42vw)}.sun{left:auto;right:4vw;top:46svh;width:24svh;height:24svh}
+.goat,.sounds{--ph:min(21svh,42vw)}
+.mender{--ph:min(23svh,46vw)}.mender h2 img{width:min(64vw,34svh)}.mstreet{background:linear-gradient(#2b1f4de6,#2b1f4d99 48%,#2b1f4d00 70%),url(secretmender/img/street.webp) 50% 0/cover}
+.folk{right:calc(50% - var(--ph)/2)}.folk img[src*=ruth]{display:none}.bear{width:15svh;left:auto;right:2vw;bottom:1svh}.bit{width:6svh}.new{margin-top:16px;min-height:60px}.sun{left:auto;right:4vw;top:46svh;width:24svh;height:24svh}
 .bag .belt .bag{height:calc(var(--k)*12.5svh)}
 .phone,.table{right:calc(50% - var(--ph)/2);top:auto;bottom:-6svh;margin:0}.table{bottom:calc(var(--ph)*2.161 - 6svh)}.table .phone{top:0;bottom:auto}
 .ring{--d:calc(var(--ph)*3)}.ring,.plates{top:calc(var(--ph)*1.05)}
@@ -142,7 +156,7 @@ footer small{display:block;opacity:.72;line-height:1.5}
 dl{grid-template-columns:1fr}.crew img:nth-child(4),.crew img:nth-child(6){display:none}.crew img{height:26vw}
 }
 @media(max-height:700px){.world .note{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero,.world{height:100vh;min-height:640px;margin-top:0}.studio{margin-top:0}.toy img,.cat.up:hover img,.lit{animation:none}.cat{transition:none}}
+@media(max-height:700px){.bear,.bit{display:none}}@media(prefers-reduced-motion:reduce){.mrain{display:none}html{scroll-behavior:auto}.hero,.world{height:100vh;min-height:640px;margin-top:0}.studio{margin-top:0}.toy img,.cat.up:hover img,.lit{animation:none}.cat{transition:none}}
 </style>
 </head>
 <body>
@@ -151,12 +165,21 @@ dl{grid-template-columns:1fr}.crew img:nth-child(4),.crew img:nth-child(6){displ
 <nav aria-label="Main"><a href="#games">Games</a><a href="#studio">Studio</a><a href="#press">Press</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section class="hero" data-tone="dark"><div class="stage">
-<div class="copy"><h1>Small studio. Big nose for fun.</h1><p>We make playful mobile games you can pick up in a second. Scroll to see what we sniffed out.</p></div>
+<div class="copy"><h1>Small studio. Big nose for fun.</h1><p>We make playful mobile games you can pick up in a second. Scroll to see what we sniffed out.</p><a class="new" href="#secretmender"><img src="secretmender/img/icon.png" alt=""><span><small>New game, coming soon</small>Secret Mender</span></a></div>
 <div class="toys" aria-hidden="true"><span class="toy" data-x="57" data-y="13" data-mx="8" data-my="60" data-z="1.3" style="--s:15;--i:0"><img class="" src="home/s4.webp" alt="" style="" draggable="false"></span><span class="toy" data-x="71" data-y="15" data-mx="66" data-my="50" data-z="0.6" style="--s:13;--i:1"><img class="" src="home/b2.webp" alt="" style="" draggable="false"></span><span class="toy" data-x="88" data-y="14" data-mx="84" data-my="58" data-z="1.1" style="--s:17;--i:2"><img class="" src="home/c0.webp" alt="" style="" draggable="false"></span><span class="toy" data-x="93" data-y="48" data-mx="90" data-my="80" data-z="1.5" style="--s:13;--i:3"><img class="" src="home/s1.webp" alt="" style="" draggable="false"></span><span class="toy" data-x="84" data-y="84" data-mx="74" data-my="90" data-z="1.6" style="--s:16;--i:4"><img class="" src="home/b0.webp" alt="" style="" draggable="false"></span><span class="toy" data-x="61" data-y="88" data-mx="45" data-my="92" data-z="1.2" style="--s:15;--i:5"><img class="" src="home/c4.webp" alt="" style="" draggable="false"></span><span class="toy" data-x="40" data-y="90" data-mx="20" data-my="89" data-z="0.9" style="--s:14;--i:6"><img class="" src="home/s7.webp" alt="" style="" draggable="false"></span><span class="toy" data-x="22" data-y="86" data-mx="6" data-my="78" data-z="1.4" style="--s:15;--i:7"><img class="" src="home/b4.webp" alt="" style="" draggable="false"></span><span class="toy wide" data-x="4" data-y="95" data-mx="0" data-my="0" data-z="0.7" style="--s:13;--i:8"><img class="" src="home/c6.webp" alt="" style="" draggable="false"></span><span class="toy wide" data-x="47" data-y="33" data-mx="0" data-my="0" data-z="1.0" style="--s:12;--i:9"><img class="" src="home/s2.webp" alt="" style="" draggable="false"></span><span class="toy" data-x="24" data-y="11" data-mx="38" data-my="55" data-z="0.8" style="--s:12;--i:10"><img class="" src="home/b6.webp" alt="" style="" draggable="false"></span><span class="toy wide" data-x="43" data-y="12" data-mx="0" data-my="0" data-z="0.5" style="--s:12;--i:11"><img class="" src="home/c1.webp" alt="" style="" draggable="false"></span><span class="toy wide" data-x="76" data-y="93" data-mx="0" data-my="0" data-z="0.5" style="--s:12;--i:12"><img class="" src="home/b1.webp" alt="" style="" draggable="false"></span><span class="toy wide" data-x="45" data-y="68" data-mx="0" data-my="0" data-z="0.6" style="--s:11;--i:13"><img class="" src="home/s5.webp" alt="" style="" draggable="false"></span></div>
 <div class="dog"><svg role="img" aria-label="The Snout Games dog"><use href="#dog"/></svg></div>
 </div></section>
 
 <div id="games">
+<section class="world mender" id="secretmender"><div class="stage">
+<div class="mstreet" aria-hidden="true"></div><div class="mwet" aria-hidden="true"></div>
+<div class="folk" style="--z:5" aria-hidden="true"><img src="secretmender/img/dean.webp" alt="" draggable="false" data-d="0.12" style="--x:-0.78;--y:0.74;--w:1.2"><img src="secretmender/img/bea.webp" alt="" draggable="false" data-d="0.34" style="--x:0.78;--y:0.62;--w:1.22"></div>
+<div class="phone"><video muted loop playsinline preload="none" poster="home/mender.jpg" data-src="home/mender.mp4" aria-label="Secret Mender being played: items merge on the workbench, the family talks and the old shop is done up"></video></div>
+<div class="folk" style="--z:14" aria-hidden="true"><img src="secretmender/img/ruth.webp" alt="" draggable="false" data-d="0.24" style="--x:-1.6;--y:-0.46;--w:0.96"><img src="secretmender/img/maya.webp" alt="" draggable="false" data-d="0.18" style="--x:0.84;--y:-0.22;--w:1.18"><img src="secretmender/img/nora.webp" alt="" draggable="false" data-d="-1" style="--x:-0.74;--y:-0.38;--w:1.36"></div>
+<div class="mrain" aria-hidden="true"></div><div class="bear" aria-hidden="true"><img src="secretmender/img/k1_0.webp" alt="" draggable="false"><img src="secretmender/img/k1_1.webp" alt="" draggable="false"><img src="secretmender/img/k1_2.webp" alt="" draggable="false"><img src="secretmender/img/k1_3.webp" alt="" draggable="false"><img src="secretmender/img/k1_4.webp" alt="" draggable="false"></div><div aria-hidden="true"><span class="bit" data-x="30" data-y="66" data-mx="8" data-my="50"><img src="secretmender/img/bit1.webp" alt="" draggable="false"></span><span class="bit" data-x="44" data-y="20" data-mx="90" data-my="47"><img src="secretmender/img/bit2.webp" alt="" draggable="false"></span><span class="bit" data-x="52" data-y="50" data-mx="14" data-my="64"><img src="secretmender/img/bit3.webp" alt="" draggable="false"></span></div>
+<div class="copy"><h2><img src="secretmender/img/title.webp" alt="Secret Mender" width="900" height="455"></h2><p>Nora came home for one month. Then a boy turned up with a one-eyed bear. Merge, mend what people bring you and find out why Dad left.</p><p class="note">Our new merge mystery. Coming soon to iPhone and Android.</p><div class="stores"><a class="btn" href="secretmender/">Meet the family</a><a class="more" href="secretmender/#trailer">Watch the trailer</a></div></div>
+</div></section>
+
 <section class="world sushi" id="sushistacks"><div class="stage">
 <div class="copy"><h2>Sushi Stacks</h2><p>The belt is turning, the chef is chopping and a hungry line is waiting. Serve each stack from the top and keep a spot free for the next one.</p><p class="note">500 levels, no timer. Coming soon to iPhone.</p><div class="stores"><a class="store" href="sushistacks/go.html?c=studio&amp;to=android" aria-label="Get Sushi Stacks on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="#00d7fe" points="4,2.5 4,21.5 12.5,12"/><polygon fill="#00f076" points="4,2.5 12.5,12 17.5,10.04"/><polygon fill="#ff3a44" points="4,21.5 12.5,12 17.5,13.96"/><polygon fill="#ffd500" points="12.5,12 17.5,10.04 21,12 17.5,13.96"/></svg><span>Google Play</span></a><a class="more" href="sushistacks/">About the game</a></div></div>
 <div class="table"><div class="ring" aria-hidden="true"></div><div class="phone "><video muted loop playsinline preload="none" poster="home/sushi.jpg" data-src="home/sushi.mp4" aria-label="Sushi Stacks being played: plates fly from the belt to the guests"></video></div><div class="plates" aria-hidden="true"><img class="plate" src="home/s0.webp" alt="" style="" draggable="false"><img class="plate" src="home/s1.webp" alt="" style="" draggable="false"><img class="plate" src="home/s2.webp" alt="" style="" draggable="false"><img class="plate" src="home/s4.webp" alt="" style="" draggable="false"><img class="plate" src="home/s5.webp" alt="" style="" draggable="false"><img class="plate" src="home/s7.webp" alt="" style="" draggable="false"><img class="plate" src="home/s9.webp" alt="" style="" draggable="false"><img class="plate" src="home/s_stack.webp" alt="" style="" draggable="false"><img class="plate" src="home/s0.webp" alt="" style="" draggable="false"><img class="plate" src="home/s4.webp" alt="" style="" draggable="false"></div></div>
@@ -208,7 +231,7 @@ dl{grid-template-columns:1fr}.crew img:nth-child(4),.crew img:nth-child(6){displ
 
 <section class="contact" id="contact"><div class="wrap"><h2>Ideas, bugs, hellos</h2><a class="mail" href="mailto:hello@snoutgames.com">hello@snoutgames.com</a></div></section>
 </main>
-<footer><div class="wrap"><table><caption>Help and privacy for each game</caption><tbody><tr><th scope="row"><a href="goatrun/">G.O.A.T Run</a></th><td><a href="support_goatrun.html">Support</a></td><td><a href="privacy_policy_goatrun.html">Privacy</a></td></tr><tr><th scope="row"><a href="sortedsounds/">Sorted Sounds</a></th><td><a href="support_sortedsounds.html">Support</a></td><td><a href="privacy_policy_sortedsounds.html">Privacy</a></td></tr><tr><th scope="row"><a href="sushistacks/">Sushi Stacks</a></th><td><a href="support_sushistacks.html">Support</a></td><td><a href="privacy_policy_sushistacks.html">Privacy</a></td></tr><tr><th scope="row"><a href="bagdrop/">Bag Drop</a></th><td><a href="support_bagdrop.html">Support</a></td><td><a href="privacy_policy_bagdrop.html">Privacy</a></td></tr><tr><th scope="row"><a href="catsinbags/">Cats in Bags</a></th><td><a href="support_catsinbags.html">Support</a></td><td><a href="privacy_policy_catsinbags.html">Privacy</a></td></tr><tr><th scope="row"><a href="potionstacks/">Potion Stacks</a></th><td><a href="support_potionstacks.html">Support</a></td><td><a href="privacy_policy_potionstacks.html">Privacy</a></td></tr></tbody></table>
+<footer><div class="wrap"><table><caption>Help and privacy for each game</caption><tbody><tr><th scope="row"><a href="secretmender/">Secret Mender</a></th><td><a href="support_secretmender.html">Support</a></td><td><a href="privacy_policy_secretmender.html">Privacy</a></td></tr><tr><th scope="row"><a href="goatrun/">G.O.A.T Run</a></th><td><a href="support_goatrun.html">Support</a></td><td><a href="privacy_policy_goatrun.html">Privacy</a></td></tr><tr><th scope="row"><a href="sortedsounds/">Sorted Sounds</a></th><td><a href="support_sortedsounds.html">Support</a></td><td><a href="privacy_policy_sortedsounds.html">Privacy</a></td></tr><tr><th scope="row"><a href="sushistacks/">Sushi Stacks</a></th><td><a href="support_sushistacks.html">Support</a></td><td><a href="privacy_policy_sushistacks.html">Privacy</a></td></tr><tr><th scope="row"><a href="bagdrop/">Bag Drop</a></th><td><a href="support_bagdrop.html">Support</a></td><td><a href="privacy_policy_bagdrop.html">Privacy</a></td></tr><tr><th scope="row"><a href="catsinbags/">Cats in Bags</a></th><td><a href="support_catsinbags.html">Support</a></td><td><a href="privacy_policy_catsinbags.html">Privacy</a></td></tr><tr><th scope="row"><a href="potionstacks/">Potion Stacks</a></th><td><a href="support_potionstacks.html">Support</a></td><td><a href="privacy_policy_potionstacks.html">Privacy</a></td></tr></tbody></table>
 <p><a href="terms_of_use.html">Terms of use</a></p><small>&copy; 2026 Snout Games. Our apps are published by Legit software solutions. All names and logos belong to their owners.</small></div></footer>
 <script>
 (function(){
@@ -217,6 +240,7 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,W,H,narrow;
 var cl=function(x){return x<0?0:x>1?1:x},lerp=function(a,b,k){return a+(b-a)*k};
 var hero=$('.hero'),dog=$('.dog'),toys=$$('.toy'),worlds=$$('.world'),nav=$('.nav'),tones=$$('main section'),crew=$$('.crew img');
 var ring=$('.ring'),plates=$$('.plate'),belts=$$('.belt'),cats=$$('.cat'),lps=$$('.lp'),brews=$$('.brew'),witch=$('.witch img'),goat=$('.goatie'),cans=$$('.can'),paths=$('.goatie path');
+var wet=$('.mwet'),rain=$('.mrain'),street=$('.mstreet'),folk=$$('.folk img'),bear=$('.bear'),bits=$$('.bit');
 var cur=-1,mx=0,my=0,sx=0,sy=0,turn=0,last=0,lastY=scrollY,t0=performance.now();
 addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}},{passive:true});
 function size(){W=innerWidth;H=$('.stage').offsetHeight;narrow=W<=760||W<=innerHeight;
@@ -242,6 +266,14 @@ function step(now){
   var enter=cl((s+H)/H),p=calm?.75:cl(s/(w._h-2*H)),q=calm?.6:cl((s+H)/(w._h)),out=calm?0:cl((s-(w._h-2*H))/H),st=w.firstElementChild,ph=$('.phone',w);if(calm)enter=1;st.style.borderRadius=calm?'0':(cl((1-enter)*8)*Math.min(60,W*.05)).toFixed(0)+'px '+(cl((1-enter)*8)*Math.min(60,W*.05)).toFixed(0)+'px 0 0';
   st.style.transform=out?'scale('+(1-out*.07).toFixed(4)+')':'';
   ph.style.transform='translate3d('+(sx*-14).toFixed(1)+'px,'+((1-enter)*H*.35+(narrow?0:(.5-p)*H*.05)).toFixed(1)+'px,0) rotate('+lerp(narrow?0:7,narrow?0:-3,p).toFixed(2)+'deg)';
+  if(w.id==='secretmender'){var dry=calm?1:cl((p-.16)/.34),bb=bear.offsetWidth,hx=bear.offsetLeft,hy=bear.offsetTop;
+   wet.style.opacity=1-dry;rain.style.opacity=1-dry;street.style.transform='translate3d('+(sx*16).toFixed(1)+'px,'+((.5-p)*H*.02).toFixed(1)+'px,0)';
+   folk.forEach(function(o,i){var d=+o.dataset.d,k=calm||d<0?1:cl((p-d)/.2),b=k-1,e=k?1+2.2*b*b*b+1.2*b*b:0,z=i>1?1.5:.7;
+    o.style.transform='translate3d('+(sx*-20*z).toFixed(1)+'px,'+((1-e)*H*1.05+Math.sin(t*(2.1+i*.3)+i)*3).toFixed(1)+'px,0) rotate('+(Math.sin(t*(1.1+i*.17)+i*2)*1.1).toFixed(2)+'deg)'});
+   var got=0;bits.forEach(function(o,i){var k=calm?1:cl((p-.14-i*.12)/.15),e=k*k,x=(narrow?+o.dataset.mx:+o.dataset.x)/100*W,y=(narrow?+o.dataset.my:+o.dataset.y)/100*H+Math.sin(t*1.3+i*2)*7;if(k>=1)got=i+1;
+    o.style.transform='translate3d('+lerp(x,hx+bb*.4,e).toFixed(1)+'px,'+(lerp(y,hy+bb*.45,e)-Math.sin(e*Math.PI)*H*.1).toFixed(1)+'px,0) rotate('+(e*300).toFixed(0)+'deg) scale('+(1-e*.55).toFixed(2)+')';o.style.opacity=k>=1?0:1});
+   var g=got>2?4:got;if(bear._g!==g){bear._g=g;bear._t=t;[].forEach.call(bear.children,function(c,i){c.style.opacity=i===g?1:0})}
+   var pop=calm?0:Math.max(0,1-(t-bear._t)*2.6);bear.style.transform='rotate('+(Math.sin(t*1.4)*2+pop*9).toFixed(2)+'deg) scale('+(1+pop*.2).toFixed(3)+')'}
   if(w.id==='sushistacks'){turn+=dt*9+v*.05;ring.style.transform='rotateX(66deg) rotate('+turn.toFixed(2)+'deg)';
    plates.forEach(function(o,i){var a=(turn+i*36)*Math.PI/180,c=Math.cos(a),d=Math.sin(a),r=o._r;o.style.zIndex=d>0?12:2;o.style.transform='translate3d('+(c*r).toFixed(1)+'px,'+(d*r*.407).toFixed(1)+'px,0) scale('+(.8+d*.24).toFixed(3)+')'})}
   if(w.id==='bagdrop'){belts.forEach(function(b){b._x=(b._x||0)+(+b.dataset.v)*(dt*34+v*.32);var c=b.children,g=b._gap,L=g*(c.length-1);
@@ -260,7 +292,7 @@ function step(now){
   if(w.id==='sortedsounds')lps.forEach(function(o,i){var k=calm?1:cl((p*1.5-i*.045)/.55),e=1-Math.pow(1-k,3);o.style.transform='translate3d('+((1-e)*((narrow?.02+o.dataset.x*.86:.46+o.dataset.x*.46)*W-o._l)).toFixed(1)+'px,'+((1-e)*(-(narrow?.32:.6)*o.dataset.y*H+(narrow?.02:0)*H)).toFixed(1)+'px,0) rotate('+((1-e)*o.dataset.r).toFixed(1)+'deg)'})
  });
  if(crew[0]){var cr=crew[0].parentNode.getBoundingClientRect();if(cr.top<H+200&&cr.bottom>-200)crew.forEach(function(c,i){c.style.transform='translate3d(0,'+(calm?0:Math.max(0,(cr.top+cr.height*.6-H*.72)*(.12+((i*3)%5)*.09))).toFixed(1)+'px,0)'})}
- var c=0;tones.forEach(function(o,i){if(o.getBoundingClientRect().top<(i>6?62:34))c=i});if(c!==cur){cur=c;var o=tones[c],flat=c>6;nav.classList.toggle('dark',o.dataset.tone==='dark'||o.id==='press');nav.classList.toggle('solid',flat);nav.style.background=flat?getComputedStyle(o).backgroundColor:'';/* Safari tints its bars with the page colour */document.body.style.backgroundColor=o.id==='contact'||o.id==='press'?'':getComputedStyle(o.classList.contains('world')?o.firstElementChild:o).backgroundColor}
+ var c=0;tones.forEach(function(o,i){if(o.getBoundingClientRect().top<(i>7?62:34))c=i});if(c!==cur){cur=c;var o=tones[c],flat=c>7;nav.classList.toggle('dark',o.dataset.tone==='dark'||o.id==='press');nav.classList.toggle('solid',flat);nav.style.background=flat?getComputedStyle(o).backgroundColor:'';/* Safari tints its bars with the page colour */document.body.style.backgroundColor=o.id==='contact'||o.id==='press'?'':getComputedStyle(o.classList.contains('world')?o.firstElementChild:o).backgroundColor}
  if(!calm)requestAnimationFrame(step)}
 cats.forEach(function(c){c.addEventListener('click',function(){c._duck=performance.now()+900;c.classList.remove('up')})});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!calm){var q=v.play();q&&q.catch(function(){})}}else v.pause()})},{rootMargin:'60% 0px'});

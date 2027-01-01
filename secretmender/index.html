@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Mender: a merge mystery about a family repair shop</title>
+<meta name="description" content="Nora came home for one month. Then a boy turned up with a one-eyed bear. Merge tools and threads, mend what people bring you and find out why Dad left. Coming soon to iPhone and Android.">
+<link rel="canonical" href="https://snoutgames.com/secretmender/">
+<meta property="og:title" content="Secret Mender: a merge mystery about a family repair shop">
+<meta property="og:description" content="Mend what people bring you. Find out why Dad left. Coming soon to iPhone and Android.">
+<meta property="og:url" content="https://snoutgames.com/secretmender/">
+<meta property="og:image" content="https://snoutgames.com/secretmender/img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snout Games">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3B3570">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="img/nora.webp">
+<style>
+@font-face{font-family:Lilita;src:url(fonts/LilitaOne-Regular.ttf);font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/Nunito_600SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/Nunito_800ExtraBold.ttf);font-weight:800;font-display:swap}
+:root{color-scheme:light;--dusk:#3B3570;--night:#101c42;--sun:#ffb52e;--cream:#fff3dc;--ink:#3a2750;--gut:clamp(20px,5.5vw,96px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dusk);color:var(--ink);font:600 clamp(17px,1.2vw,20px)/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+p,figure,blockquote{margin:0}a{color:inherit}
+h1,h2,h3{font-family:Lilita,Nunito,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,92px)}h3{font-size:clamp(25px,2.1vw,36px)}
+:focus-visible{outline:4px solid #fff;outline-offset:4px;border-radius:12px}
+.in{max-width:1560px;margin:0 auto;padding-inline:var(--gut)}
+.lead{max-width:40ch;font-size:1.16em;margin-top:.9em}
+
+/* hero: the game's own loading scene, everybody around the cuckoo clock */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1240px;overflow:hidden;color:#fff;background:var(--dusk)}
+.bg{position:absolute;inset:-3%;background:url(img/street_wide.webp) 30% 30%/cover}
+.hero::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#2b1f4df2,#2b1f4dbd 34%,#2b1f4d00 62%)}
+.top{position:absolute;z-index:9;inset:0 0 auto;display:flex;justify-content:space-between;padding:20px var(--gut);font-weight:800}
+.top a{text-decoration:none;padding:8px 0}.top a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.say{position:absolute;z-index:8;left:max(var(--gut),calc(50% - 780px + var(--gut)));top:50%;transform:translateY(-50%);width:min(37vw,600px)}
+.say h1 img{width:100%;height:auto;filter:drop-shadow(0 12px 22px #1a103866)}
+.tag{font:400 clamp(25px,2.5vw,42px)/1.1 Lilita,sans-serif;margin:.5em 0 .35em;text-wrap:balance}
+.cast{--k:min(calc(94svh/1330),calc(54vw/1435),calc(1180px/1330));position:absolute;z-index:3;right:max(0px,calc(50% - 900px));bottom:0;width:calc(var(--k)*1435);height:calc(var(--k)*1330)}
+.cast>span{position:absolute;left:calc((var(--x) + 141)*var(--k));top:calc((var(--y) - 534)*var(--k));width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));will-change:transform}
+.cast img{width:100%;height:100%;transform-origin:50% 100%;animation:in .8s var(--d) cubic-bezier(.25,1.5,.5,1) backwards,sway var(--t,4s) calc(var(--d) + .8s) ease-in-out infinite alternate}
+@keyframes in{from{transform:translateY(70%) scale(.8)}}
+@keyframes sway{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg) scaleY(1.012)}}
+.cast .bird img{animation:in .7s 1.1s backwards,flit 2.6s 1.8s ease-in-out infinite alternate}
+@keyframes flit{to{transform:translate(-14%,-26%) rotate(-7deg)}}
+.soon{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.soon li{display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 20px 7px 15px;border-radius:16px;background:#1d1438;color:#fff;font-weight:800;line-height:1.15}
+.soon svg{width:25px;height:25px;flex:none}.soon small{display:block;font-size:13px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 28px;border:0;border-radius:18px;background:linear-gradient(#5fbd3a,#2f8a2c);box-shadow:inset 0 3px #b6ec86,0 5px #1f6324;color:#fff;font:400 23px/1 Lilita,sans-serif;text-decoration:none;text-shadow:0 2px #1f6324;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:translateY(3px)}
+.say .btn{margin-top:22px}
+
+/* a strip of stitched felt joins the scenes */
+.felt{position:relative;z-index:6;height:74px;margin-top:-37px;margin-bottom:-37px;pointer-events:none}
+.felt svg{width:100%;height:100%;display:block}
+.felt img{position:absolute;width:58px;top:8px}.felt img:nth-of-type(1){left:3vw;rotate:-14deg}.felt img:nth-of-type(2){right:3vw;rotate:12deg}
+
+/* the night it starts */
+.night{background:var(--night);color:#fff;padding:clamp(100px,15vh,170px) 0 0}
+.night .in{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 6vw;align-items:end;padding-bottom:clamp(36px,6vh,70px)}
+.night .lead{margin:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr)}
+.three figure{position:relative;overflow:hidden;aspect-ratio:832/1180;max-height:1100px;width:100%}
+.three img{width:100%;height:112%;object-fit:cover;object-position:50% 30%;will-change:transform}
+.three figcaption{position:absolute;inset:auto 0 0;padding:120px clamp(18px,2.6vw,46px) clamp(66px,5.5vw,92px);background:linear-gradient(#101c4200,#0d1636eb 58%)}
+.three p{margin-top:.5em;max-width:34ch}
+
+/* mend it yourself */
+.mend{background:#14827f radial-gradient(#ffffff12 1.5px,#0000 2px) 0 0/11px 11px;color:#fff;padding:clamp(100px,15vh,170px) 0 clamp(110px,16vh,180px)}
+.mend header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 50px}
+.count{font:400 clamp(21px,1.8vw,30px)/1.1 Lilita,sans-serif;color:#ffe08a;min-height:1.1em}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,24px);margin-top:clamp(30px,5vh,56px)}
+.item{position:relative;display:flex;flex-direction:column;align-items:center;padding:clamp(12px,1.5vw,26px) 10px clamp(14px,1.5vw,24px);border:0;border-radius:28px;background:#0c5f62;color:#fff;font:inherit;cursor:pointer;transition:background .35s,color .35s}
+.item:hover{background:#0a5458}.item img{width:min(74%,230px);height:auto;aspect-ratio:1;object-fit:contain;transition:transform .25s}
+.item:hover img{transform:rotate(-4deg) scale(1.05)}
+.item b{font:400 clamp(18px,1.55vw,26px)/1.1 Lilita,sans-serif;margin-top:10px}.item span{min-height:2.7em;margin-top:4px;line-height:1.35;font-size:.93em}
+.item.ok,.item.ok:hover{background:var(--cream);color:var(--ink);cursor:default}
+.item.pop img{animation:pop .22s}@keyframes pop{40%{transform:scale(1.16) rotate(5deg)}}
+.item i{position:absolute;left:50%;top:40%;width:14px;height:14px;background:var(--c);border-radius:50%;animation:fly .8s ease-out forwards;pointer-events:none}
+@keyframes fly{to{transform:translate(var(--a),var(--b)) scale(0)}}
+
+/* trailer and how it plays */
+.play{background:var(--sun);padding:clamp(90px,13vh,150px) 0 clamp(110px,16vh,170px);overflow:hidden}
+.play .in{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:clamp(36px,7vw,130px);align-items:center}
+.phone{position:relative;border:11px solid #2b1f4d;border-radius:52px;overflow:hidden;background:#2b1f4d;aspect-ratio:886/1920;rotate:-2.5deg;width:100%}
+.phone video{width:100%;height:100%;object-fit:cover}
+.phone button{position:absolute;inset:0;width:100%;border:0;background:#2b1f4d4d;cursor:pointer;display:grid;place-items:center}
+.ways{display:grid;gap:clamp(22px,3.4vh,40px);margin:clamp(28px,5vh,56px) 0 0;padding:0;list-style:none}
+.ways li{display:grid;grid-template-columns:clamp(74px,7.4vw,124px) 1fr;gap:clamp(16px,2vw,34px);align-items:center}
+.ways p{margin-top:.35em;max-width:48ch}
+
+/* the shop */
+.shop{position:relative;background:#647a35;color:#fff;overflow:hidden;padding:clamp(100px,14vh,160px) 0 clamp(70px,10vh,120px)}
+.shop .in{display:grid;grid-template-columns:minmax(300px,.62fr) 1fr;gap:3vw;align-items:center}
+.room{position:relative;aspect-ratio:1300/1249;margin-right:calc(var(--gut)*-.6);-webkit-mask:radial-gradient(closest-side,#000 82%,#0000);mask:radial-gradient(closest-side,#000 82%,#0000)}
+.room img{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 100% 0 0)}
+.room img.was{clip-path:none}.room img.on{z-index:2;clip-path:inset(0);transition:clip-path .9s cubic-bezier(.6,0,.2,1)}
+.looks{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.looks button{min-height:54px;padding:0 22px;border:4px solid #fff;border-radius:18px;background:var(--c);color:#fff;font:400 20px/1 Lilita,sans-serif;cursor:pointer}
+.looks button[aria-pressed=true]{background:#fff;color:#3c4a1d}
+
+/* the town talks the way it does in the game */
+.town{background:#6a4a9c;padding:clamp(100px,14vh,160px) 0 clamp(110px,16vh,180px);color:#fff}
+.talk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,44px) clamp(24px,4vw,70px);margin-top:clamp(34px,6vh,70px)}
+.talk figure{display:grid;grid-template-columns:clamp(104px,11vw,178px) 1fr;gap:clamp(18px,1.8vw,30px);align-items:center}
+.talk figure:nth-child(even){grid-template-columns:1fr clamp(104px,11vw,178px)}.talk figure:nth-child(even) figcaption{order:2}
+.talk figcaption{text-align:center;font:400 20px/1 Lilita,sans-serif}
+.face{display:block;aspect-ratio:1;border-radius:50%;border:5px solid var(--c);background:#fdf0e2;overflow:hidden}
+.face img{width:100%;height:100%;object-fit:cover}
+.talk figcaption b{position:relative;display:inline-block;margin-top:-14px;padding:7px 16px 8px;border-radius:10px;background:var(--c);font-weight:400}
+.talk blockquote{position:relative;padding:clamp(16px,1.6vw,26px) clamp(18px,1.9vw,32px);border:5px solid var(--c);border-radius:24px;background:#fffaf0;color:#4a3a6b;font-weight:800;font-size:1.06em;line-height:1.38}
+.talk blockquote::before{content:"";position:absolute;top:calc(50% - 11px);left:-15px;width:22px;height:22px;background:#fffaf0;border:solid var(--c);border-width:0 0 5px 5px;rotate:45deg}
+.talk figure:nth-child(even) blockquote::before{left:auto;right:-15px;border-width:5px 5px 0 0}
+
+/* last call */
+.end{position:relative;color:#fff;background:linear-gradient(#2b1f4d99,#2b1f4de6),url(img/street_wide.webp) 50% 60%/cover;padding:clamp(100px,15vh,170px) 0 0;overflow:hidden}
+.end .in{display:grid;grid-template-columns:1fr minmax(280px,.8fr);gap:40px 6vw;align-items:end}
+.facts{margin:26px 0 0;padding:0;list-style:none;font-weight:800;font-size:1.12em}
+.facts li{padding:8px 0 8px 38px;background:url(img/tick.svg) 0 10px/24px no-repeat}
+.small{max-width:58ch;margin:22px 0 clamp(50px,9vh,100px);font-size:.94em}
+.group{display:flex;align-items:flex-end;justify-content:center}
+.group img{height:clamp(250px,58vh,620px);width:auto;max-width:none}.group img:nth-child(2){height:clamp(165px,38vh,410px);margin-left:-4vw}.group img:nth-child(3){height:clamp(100px,22vh,240px);margin-left:-1vw}
+footer{position:relative;background:#1d1438;color:#fff;padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}footer a{display:inline-block;padding:9px 0;margin-right:22px}
+
+@media(max-width:820px),(max-aspect-ratio:1/1){
+.bg{background:url(img/street.webp) 50% 0/cover}
+.hero::before{background:linear-gradient(#2b1f4dcc,#2b1f4d8c 40%,#2b1f4d00 66%)}
+.say{top:64px;left:var(--gut);right:var(--gut);width:auto;transform:none;text-align:center}.say h1 img{width:min(66vw,37svh);margin:0 auto}
+.tag{font-size:clamp(23px,6.4vw,44px);margin:.35em 0 .1em}.say .sub,.say .soon{display:none}.say .btn{margin-top:12px;min-height:52px}
+.cast{--k:min(calc(100vw/1130),calc(56svh/1330));right:auto;left:50%;margin-left:calc(var(--k)*-710)}
+.night .in,.play .in,.shop .in,.end .in{grid-template-columns:1fr}
+.items{grid-template-columns:1fr 1fr}.item{border-radius:22px}
+.phone{width:min(74vw,330px);margin:0 auto}
+.room{margin:0 calc(var(--gut)*-1)}.shop .in{gap:10px}
+.talk{grid-template-columns:1fr}
+.group{margin-top:-20px}
+}
+@media(min-width:701px) and (max-width:1050px){.three figure{aspect-ratio:832/1560}.three img{object-position:50% 20%}.three figcaption{padding-top:70px}}
+@media(max-width:700px){.three{grid-template-columns:1fr}.three figure{aspect-ratio:1/1.18}.three img{object-position:50% 34%}.three figcaption{padding-bottom:34px}.three figure:last-child figcaption{padding-bottom:70px}.felt img{width:44px;top:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cast img,.cast .bird img,.item.pop img,.item i{animation:none}.room img.on{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="top"><a href="/">Snout Games</a><a href="#trailer">Trailer</a></div>
+  <div class="cast" role="img" aria-label="Nora laughs with a mended cuckoo clock in her arms while her mother, daughter, brother and neighbours cheer around her">
+    <span data-z=".5" style="--x:504;--y:559;--w:692;--h:829;--d:.45s;--t:2.3s"><img src="img/bea.webp" alt=""></span>
+    <span data-z=".4" style="--x:249;--y:534;--w:572;--h:705;--d:.35s;--t:3.1s"><img src="img/abbott.webp" alt=""></span>
+    <span data-z=".7" style="--x:-136;--y:664;--w:672;--h:790;--d:.4s;--t:3.7s"><img src="img/dean.webp" alt=""></span>
+    <span data-z="1" style="--x:-141;--y:984;--w:652;--h:966;--d:.25s;--t:4.2s"><img src="img/ruth.webp" alt=""></span>
+    <span data-z="1" style="--x:522;--y:1059;--w:772;--h:899;--d:.3s;--t:2.8s"><img src="img/maya.webp" alt=""></span>
+    <span data-z="1.5" style="--x:134;--y:899;--w:852;--h:1091;--d:.05s;--t:3.4s"><img src="img/nora.webp" alt=""></span>
+    <span class="bird" data-z="2.4" style="--x:160;--y:1085;--w:215;--h:172;--d:1s"><img src="img/bird.webp" alt=""></span>
+  </div>
+  <div class="say">
+    <h1><img src="img/title.webp" alt="Secret Mender" width="900" height="455"></h1>
+    <p class="tag">Mend what people bring you. Find out why Dad left.</p>
+    <p class="sub">A merge mystery about a family, a small town and the repair shop that holds them together.</p>
+    <a class="btn" href="#trailer">Watch the trailer</a>
+    <ul class="soon" data-soon></ul>
+  </div>
+</section>
+<div class="felt" data-felt="#14827f"></div>
+
+<section class="night">
+  <div class="in"><h2>Nora came home for one month.</h2>
+  <p class="lead">Help her mum, sort out the old repair shop, leave. Then a boy turned up with a one-eyed bear.</p></div>
+  <div class="three">
+    <figure><img src="img/eli.webp" alt="Eli cries in the rain, holding a torn teddy bear with one eye" loading="lazy"><figcaption><h3>Eli’s bear is broken</h3><p>Captain has lost an eye, and some of his inside. Under the old stitching there is a repair ticket.</p></figcaption></figure>
+    <figure><img src="img/dad.webp" alt="Nora as a girl in a red coat reaches after her father, who walks away with two suitcases" loading="lazy"><figcaption><h3>The writing is Dad’s</h3><p>He left when Nora was twelve. Everyone says he took the money.</p></figcaption></figure>
+    <figure><img src="img/ruth_gate.webp" alt="Ruth stands alone at the old mill gate at night while neighbours search with lanterns" loading="lazy"><figcaption><h3>Mum is out there</h3><p>One night Ruth’s coat is gone and it is getting dark. The whole town goes looking.</p></figcaption></figure>
+  </div>
+</section>
+<div class="felt" data-felt="#e8503a"></div>
+
+<section class="mend" id="mend"><div class="in">
+  <header><div><h2>Go on, mend something.</h2><p class="lead">Every episode has something broken at its heart. Tap one and see what it used to be.</p></div><p class="count" role="status">Nothing mended yet</p></header>
+  <div class="items"></div>
+</div></section>
+<div class="felt" data-felt="#e8503a"></div>
+
+<section class="play" id="trailer"><div class="in">
+  <div class="phone"><video src="img/trailer.mp4" poster="img/trailer.jpg" preload="none" playsinline width="720" height="1560"></video><button type="button" aria-label="Play the Secret Mender trailer with sound"><span class="btn">Play trailer</span></button></div>
+  <div><h2>Merge. Mend. Find the truth.</h2>
+    <ul class="ways">
+      <li><img src="img/toolbox.webp" alt=""><div><h3>Merge and mend</h3><p>Tap the toolbox and the button tin, merge matching items and make what your customers need.</p></div></li>
+      <li><img src="img/tin.webp" alt=""><div><h3>Clear the workbench</h3><p>Brush away the dust and cobwebs to free what is buried there.</p></div></li>
+      <li><img src="img/k4_4.webp" alt=""><div><h3>Follow the story</h3><p>Fourteen episodes about the things people can’t bring themselves to throw away.</p></div></li>
+    </ul></div>
+</div></section>
+<div class="felt" data-felt="#14827f"></div>
+
+<section class="shop" id="shop"><div class="in">
+  <div><h2>It was a wreck. Make it yours.</h2><p class="lead">Every chore changes the place. Choose one of three looks for the counter, the windows, the stove and many more spots.</p>
+    <div class="looks" role="group" aria-label="Show the shop">
+      <button type="button" style="--c:#6d5a4b" aria-pressed="true">As Nora found it</button><button type="button" style="--c:#c2441f" aria-pressed="false">Sunny</button><button type="button" style="--c:#14736c" aria-pressed="false">Mint</button><button type="button" style="--c:#b8474b" aria-pressed="false">Coral</button>
+    </div></div>
+  <div class="room"><img class="on" src="img/room0.webp" alt="The repair shop: bare boards, dust sheets and a boarded window"><img src="img/room1.webp" alt="The shop with yellow walls, a red awning and a round rug" loading="lazy"><img src="img/room2.webp" alt="The shop in mint green with a checked floor" loading="lazy"><img src="img/room3.webp" alt="The shop in coral pink with a patchwork rug" loading="lazy"></div>
+</div></section>
+<div class="felt" data-felt="#e8503a"></div>
+
+<section class="town"><div class="in">
+  <h2>Everyone in town has an opinion.</h2>
+  <div class="talk"></div>
+</div></section>
+<div class="felt" data-felt="#14827f"></div>
+
+<section class="end"><div class="in">
+  <div><h2>The shop opens soon.</h2>
+    <ul class="soon" data-soon></ul>
+    <ul class="facts"><li>No ads</li><li>No account needed</li><li>Plays offline</li><li>The first three episodes are open from the start, then one a week</li></ul>
+    <p class="small">Secret Mender will be free to play, and the whole story can be played without paying. Tapping for new items uses energy, which refills with time. Gems and a subscription that opens new episodes a week early are optional. Out first in the UK.</p></div>
+  <div class="group" aria-hidden="true"><img src="img/f_nora.webp" alt="" loading="lazy"><img src="img/f_eli.webp" alt="" loading="lazy"><img src="img/cat.webp" alt="" loading="lazy"></div>
+</div></section>
+<footer><div class="in"><div><a href="../support_secretmender.html">Support</a><a href="../privacy_policy_secretmender.html">Privacy policy</a><a href="../terms_secretmender.html">Terms of use</a></div><div><a href="/">More games from Snout Games</a></div></div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Before launch these are plain labels. At launch, turn them into links to the two stores.
+$$('[data-soon]').forEach(u=>u.innerHTML=
+ '<li><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon to</small>iPhone</span></li>'+
+ '<li><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="#00d7fe" points="4,2.5 4,21.5 12.5,12"/><polygon fill="#00f076" points="4,2.5 12.5,12 17.5,10.04"/><polygon fill="#ff3a44" points="4,21.5 12.5,12 17.5,13.96"/><polygon fill="#ffd500" points="12.5,12 17.5,10.04 21,12 17.5,13.96"/></svg><span><small>Coming soon to</small>Android</span></li>');
+
+// felt strips: a wavy band with a running stitch, and a button at each end
+const wave=y=>'M0 '+y+' q50 -12 100 0'+' t100 0'.repeat(15);
+$$('.felt').forEach(f=>f.innerHTML='<svg viewBox="0 0 1600 74" preserveAspectRatio="none" aria-hidden="true"><path fill="'+f.dataset.felt+'" d="'+wave(16)+' V58 q-50 12 -100 0'+' t-100 0'.repeat(15)+'z"/><path d="'+wave(28)+'" fill="none" stroke="#fff3dc" stroke-width="4" stroke-dasharray="17 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><img src="img/button.svg" alt=""><img src="img/button2.svg" alt="">');
+
+// broken things
+const things=[['One-eyed teddy bear','The Bear in the Window'],['Wobbly nursing chair','Dean’s Offer'],['Broken wedding teapot','Something Blue'],['Child’s red coat','The Unclaimed Shelf'],['Silent mantel clock','Tomas Winds the Clock'],['Slashed portrait','Estate Sale'],['Mill worker’s lamp','Ruth Goes Walking'],['Mill families’ quilt','The Quilt']];
+const box=$('.items'),count=$('.count');let done=0;
+things.forEach(([n,e],i)=>{
+ const b=document.createElement('button'),src=s=>'img/k'+(i+1)+'_'+s+'.webp';b.type='button';b.className='item';
+ b.innerHTML='<img src="'+src(0)+'" alt="" width="300" height="300" loading="lazy"><b>'+n+'</b><span>Tap to mend</span>';box.append(b);
+ const im=$('img',b);let busy=0;
+ b.addEventListener('pointerenter',()=>{for(let s=1;s<5;s++)new Image().src=src(s)},{once:true});
+ b.addEventListener('click',()=>{if(busy)return;busy=1;let s=0;
+  const go=()=>{im.src=src(++s);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+   if(s<4){setTimeout(go,calm?0:300);return}
+   b.classList.add('ok');$('span',b).textContent='Episode '+(i+1)+': '+e;done++;
+   count.textContent=done<8?done+' of 8 mended':'All eight mended. You’re hired.';
+   if(!calm)for(let k=0;k<14;k++){const p=document.createElement('i'),a=k/14*6.283,r=90+k%3*35;p.style.cssText='--c:'+['#ffb52e','#e8503a','#14827f','#ff8fb0'][k%4]+';--a:'+Math.cos(a)*r+'px;--b:'+Math.sin(a)*r+'px';b.append(p);setTimeout(()=>p.remove(),850)}};
+  go()})});
+
+// trailer
+const v=$('.phone video'),pb=$('.phone button');
+pb.addEventListener('click',()=>{pb.style.display='none';v.controls=true;v.play()});
+v.addEventListener('ended',()=>{v.controls=false;v.load();pb.style.display=''});
+
+// looks for the shop: it does itself up once when it comes into view
+const looks=$$('.looks button'),rooms=$$('.room img');let now=0,auto=!calm;
+const show=i=>{if(i===now)return;rooms.forEach((r,k)=>{r.classList.toggle('was',k===now);r.classList.remove('on')});void rooms[i].offsetWidth;rooms[i].classList.add('on');looks.forEach((l,k)=>l.setAttribute('aria-pressed',k===i));now=i};
+looks.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;show(i)}));
+// have the other looks ready before anyone gets here
+addEventListener('load',()=>rooms.forEach(r=>r.loading='eager'));
+const seen=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;seen.disconnect();setTimeout(()=>{if(auto)show(1)},1100)},{threshold:.55});seen.observe($('.room'));
+
+// the town, in lines from the game
+$('.talk').innerHTML=[['bea','_happy','Bea','#2a7fab','Nora Vance! It took you nine minutes to open and it took me ten to hear about it. I’m slipping.'],
+['nora','_worried','Nora','#d4513c','We’re not open, Bea.'],
+['eli','_worried','Eli','#3a8a48','He needs to be able to see. He’s the lookout.'],
+['maya','_worried','Maya','#b9780a','Mum, the counter just moved. On its own.'],
+['ruth','_happy','Ruth','#9a6ed6','You’re late! I’ve had the kettle on. We’ve customers waiting.'],
+['dean','_worried','Dean','#3f6498','I’ve got papers, Nora. Someone wants the building.']]
+.map(([p,m,n,c,q])=>'<figure style="--c:'+c+'"><figcaption><span class="face"><img src="img/p_'+p+m+'.webp" alt="" loading="lazy"></span><b>'+n+'</b></figcaption><blockquote>'+q+'</blockquote></figure>').join('');
+
+// depth in the hero and the night pictures
+if(!calm){const ppl=$$('.cast>span'),bg=$('.bg'),pics=$$('.three img');let mx=0,my=0,x=0,y=0;
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
+ const tick=()=>{x+=(mx-x)*.06;y+=(my-y)*.06;
+  if(scrollY<innerHeight*1.2){bg.style.transform='translate('+x*14+'px,'+(y*10+Math.max(0,scrollY)*.12)+'px)';ppl.forEach(p=>{const z=+p.dataset.z;p.style.transform='translate('+-x*22*z+'px,'+-y*8*z+'px)'})}
+  pics.forEach(p=>{const r=p.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)p.style.transform='translateY('+-(1-(r.top+r.height)/(innerHeight+r.height))*10+'%)'});
+  requestAnimationFrame(tick)};tick()}
+}
+</script>
+</body>
+</html>
