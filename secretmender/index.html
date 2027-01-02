@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Mender: a merge mystery about a family repair shop</title>
-<meta name="description" content="Nora came home for one month. Then a boy turned up with a one-eyed bear. Merge tools and threads, mend what people bring you and find out why Dad left. Coming soon to iPhone and Android.">
+<meta name="description" content="Nora came home for one month. Then a boy turned up with a one-eyed bear. Merge tools and threads, mend what people bring you and find out why Dad left. Out now on Google Play, coming soon to iPhone.">
 <link rel="canonical" href="https://snoutgames.com/secretmender/">
 <meta property="og:title" content="Secret Mender: a merge mystery about a family repair shop">
-<meta property="og:description" content="Mend what people bring you. Find out why Dad left. Coming soon to iPhone and Android.">
+<meta property="og:description" content="Mend what people bring you. Find out why Dad left. Out now on Google Play, coming soon to iPhone.">
 <meta property="og:url" content="https://snoutgames.com/secretmender/">
 <meta property="og:image" content="https://snoutgames.com/secretmender/img/og.jpg">
 <meta property="og:type" content="website">
@@ -51,6 +51,7 @@ h2{font-size:clamp(40px,5.6vw,92px)}h3{font-size:clamp(25px,2.1vw,36px)}
 @keyframes flit{to{transform:translate(-14%,-26%) rotate(-7deg)}}
 .soon{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0;padding:0;list-style:none}
 .soon li{display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 20px 7px 15px;border-radius:16px;background:#1d1438;color:#fff;font-weight:800;line-height:1.15}
+.soon li:has(a){padding:0;background:#fff}.soon a{display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 20px 7px 15px;border-radius:16px;color:#1d1438;text-decoration:none;transition:transform .2s}.soon a:hover{transform:translateY(-3px)}
 .soon svg{width:25px;height:25px;flex:none}.soon small{display:block;font-size:13px;font-weight:600}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 28px;border:0;border-radius:18px;background:linear-gradient(#5fbd3a,#2f8a2c);box-shadow:inset 0 3px #b6ec86,0 5px #1f6324;color:#fff;font:400 23px/1 Lilita,sans-serif;text-decoration:none;text-shadow:0 2px #1f6324;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
 .btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:translateY(3px)}
@@ -133,7 +134,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-betwee
 .bg{background:url(img/street.webp) 50% 0/cover}
 .hero::before{background:linear-gradient(#2b1f4dcc,#2b1f4d8c 40%,#2b1f4d00 66%)}
 .say{top:64px;left:var(--gut);right:var(--gut);width:auto;transform:none;text-align:center}.say h1 img{width:min(66vw,37svh);margin:0 auto}
-.tag{font-size:clamp(23px,6.4vw,44px);margin:.35em 0 .1em}.say .sub,.say .soon{display:none}.say .btn{margin-top:12px;min-height:52px}
+.tag{font-size:clamp(23px,6.4vw,44px);margin:.35em 0 .1em}.say .sub,.say .soon li:not(:has(a)){display:none}.say .btn,.say .soon{display:inline-flex;vertical-align:middle;margin:12px 3px 0}.say .btn{min-height:52px;padding:0 13px;font-size:16px}.say .soon a{min-height:52px;padding:6px 13px 6px 10px;gap:8px;text-align:left}
 .cast{--k:min(calc(100vw/1130),calc(56svh/1330));right:auto;left:50%;margin-left:calc(var(--k)*-710)}
 .night .in,.play .in,.shop .in,.end .in{grid-template-columns:1fr}
 .items{grid-template-columns:1fr 1fr}.item{border-radius:22px}
@@ -214,10 +215,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-betwee
 <div class="felt" data-felt="#14827f"></div>
 
 <section class="end"><div class="in">
-  <div><h2>The shop opens soon.</h2>
+  <div><h2>The shop is open.</h2>
     <ul class="soon" data-soon></ul>
     <ul class="facts"><li>No ads</li><li>No account needed</li><li>Plays offline</li><li>The first three episodes are open from the start, then one a week</li></ul>
-    <p class="small">Secret Mender will be free to play, and the whole story can be played without paying. Tapping for new items uses energy, which refills with time. Gems and a subscription that opens new episodes a week early are optional.</p></div>
+    <p class="small">Secret Mender is free to play, and the whole story can be played without paying. Tapping for new items uses energy, which refills with time. Gems and a subscription that opens new episodes a week early are optional.</p></div>
   <div class="group" aria-hidden="true"><img src="img/f_nora.webp" alt="" loading="lazy"><img src="img/f_eli.webp" alt="" loading="lazy"><img src="img/cat.webp" alt="" loading="lazy"></div>
 </div></section>
 <footer><div class="in"><div><a href="../support_secretmender.html">Support</a><a href="../privacy_policy_secretmender.html">Privacy policy</a><a href="../terms_secretmender.html">Terms of use</a><a href="/privacy_website.html">Website privacy</a></div><div><a href="/">More games from Snout Games</a></div></div></footer>
@@ -226,10 +227,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-betwee
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// Before launch these are plain labels. At launch, turn them into links to the two stores.
+// Android is out. iPhone is a plain label until the App Store version is live: then make it a link like Android, with to=ios.
 $$('[data-soon]').forEach(u=>u.innerHTML=
  '<li><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon to</small>iPhone</span></li>'+
- '<li><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="#00d7fe" points="4,2.5 4,21.5 12.5,12"/><polygon fill="#00f076" points="4,2.5 12.5,12 17.5,10.04"/><polygon fill="#ff3a44" points="4,21.5 12.5,12 17.5,13.96"/><polygon fill="#ffd500" points="12.5,12 17.5,10.04 21,12 17.5,13.96"/></svg><span><small>Coming soon to</small>Android</span></li>');
+ '<li><a href="go.html?c=site&amp;to=android"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="#00d7fe" points="4,2.5 4,21.5 12.5,12"/><polygon fill="#00f076" points="4,2.5 12.5,12 17.5,10.04"/><polygon fill="#ff3a44" points="4,21.5 12.5,12 17.5,13.96"/><polygon fill="#ffd500" points="12.5,12 17.5,10.04 21,12 17.5,13.96"/></svg><span><small>Get it on</small>Google Play</span></a></li>');
 
 // felt strips: a wavy band with a running stitch, and a button at each end
 const wave=y=>'M0 '+y+' q50 -12 100 0'+' t100 0'.repeat(15);

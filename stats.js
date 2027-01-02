@@ -11,7 +11,7 @@
   var off = function () { try { return localStorage.getItem('nostats') === '1'; } catch (e) { return false; } };
 
   function send(hit) {
-    if (!SITE || off()) return;
+    if (!SITE || !/(^|\.)snoutgames\.com$/.test(location.hostname) || off()) return;
     if (navigator.webdriver) hit.b = 153;            // marked as a robot, so it is not counted
     hit.s = screen.width;
     hit.rnd = Math.random().toString(36).slice(2, 7);
