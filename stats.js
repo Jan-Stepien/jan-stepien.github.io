@@ -1,7 +1,7 @@
 // Visitor statistics for snoutgames.com, sent to GoatCounter. No cookies, no outside script.
 // SITE is the code chosen when the GoatCounter account was made. Empty: nothing is sent.
 (function () {
-  var SITE = '';
+  var SITE = 'snoutgames';
   var INSIDE = { studio: 1, site: 1, landing: 1 };   // our own pages, as named in the store links
   var params = new URLSearchParams(location.search);
   var clean = function (s) { return (s || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40); };
